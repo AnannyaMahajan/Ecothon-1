@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyacinth Watch - Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-mark">HW</div>
+      <div>
+        <p class="brand-name">Hyacinth Watch</p>
+        <p class="brand-tag">AI-powered environmental monitoring</p>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="map.html">Live Map</a>
+      <a href="report.html">Report</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="volunteer.html">Volunteer</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="panel" style="padding-top: 100px;">
+      <h2 style="margin-bottom: 40px;">Command Dashboard</h2>
+
+      <!-- KPIS -->
+      <div class="card-grid" style="margin-bottom: 40px;">
+        <div class="card">
+          <span style="font-size: 14px; opacity: 0.7;">TOTAL REPORTS</span>
+          <strong id="card-total" style="font-size: 42px;">...</strong>
+        </div>
+        <div class="card">
+          <span style="font-size: 14px; opacity: 0.7;">RESTORED AREAS</span>
+          <strong id="card-cleaned" style="font-size: 42px; color: #4ade80;">...</strong>
+        </div>
+        <div class="card">
+          <span style="font-size: 14px; opacity: 0.7;">CRITICAL ALERTS</span>
+          <strong id="card-severe" style="font-size: 42px; color: #f87171;">...</strong>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div
+        style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; width: 100%; max-width: 1000px; margin-bottom: 40px;">
+
+        <!-- Trend Chart -->
+        <div class="chart-card"
+          style="background: rgba(255,255,255,0.06); padding: 24px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+          <h3 style="margin-bottom: 20px;">Activity Trends</h3>
+          <div style="height: 300px;">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Severity Chart -->
+        <div class="chart-card"
+          style="background: rgba(255,255,255,0.06); padding: 24px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+          <h3 style="margin-bottom: 20px;">Risk Distribution</h3>
+          <div style="height: 200px; display: flex; align-items: center; justify-content: center;">
+            <canvas id="severity-chart"></canvas>
+          </div>
+          <div style="text-align: center; margin-top: 20px; font-size: 12px; opacity: 0.7;">
+            Based on AI Analysis of incoming reports
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Table -->
+      <div class="table-container" style="
+       width: 100%; 
+       max-width: 1000px; 
+       background: rgba(255, 255, 255, 0.06); 
+       padding: 24px; 
+       border-radius: 20px;
+       border: 1px solid rgba(255, 255, 255, 0.1);
+     ">
+        <h3 style="margin-bottom: 20px; text-align: left;">Recent Field Reports</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <th style="padding: 12px; color: var(--accent);">DATE</th>
+                <th style="padding: 12px; color: var(--accent);">LOCATION</th>
+                <th style="padding: 12px; color: var(--accent);">SEVERITY</th>
+                <th style="padding: 12px; color: var(--accent);">STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="recent-reports-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

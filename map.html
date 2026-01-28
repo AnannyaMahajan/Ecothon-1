@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyacinth Watch - Live Map</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-mark">HW</div>
+      <div>
+        <p class="brand-name">Hyacinth Watch</p>
+        <p class="brand-tag">AI-powered environmental monitoring</p>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="map.html" class="active">Live Map</a>
+      <a href="report.html">Report</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="volunteer.html">Volunteer</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= LIVE MAP ================= -->
+    <section class="panel" style="padding-top: 100px;">
+      <h2 style="margin-bottom: 20px;">Live Infestation Map</h2>
+
+      <!-- Map Controls -->
+      <div class="map-controls-bar"
+        style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; justify-content: center;">
+        <select id="filter-severity" class="map-filter">
+          <option value="all">All Severities</option>
+          <option value="critical">Critical Only</option>
+          <option value="high">High + Critical</option>
+        </select>
+
+        <select id="filter-status" class="map-filter">
+          <option value="all">All Statuses</option>
+          <option value="active">Active Infestations</option>
+          <option value="cleaned">Cleaned / Restored</option>
+        </select>
+
+        <button id="toggle-heat" data-state="off" class="secondary-btn"
+          style="padding: 10px 20px; font-size: 14px; height: 46px;">
+          Heatmap: Off
+        </button>
+      </div>
+
+      <div id="live-map"
+        style="height: 600px; width: 100%; max-width: 1200px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
